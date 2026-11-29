@@ -10,6 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -23,7 +24,7 @@
   <div class="ambient ambient-cyan" aria-hidden="true"></div>
   <div class="ambient ambient-red" aria-hidden="true"></div>
 
-  <div id="weather-effects" class="weather-effects" aria-hidden="true"></div>
+  <div id="weather-effects" class="weather-effects" aria-hidden="true"></div>     
   <div class="screen-noise" aria-hidden="true"></div>
 
   <!-- INTRO -->
@@ -164,6 +165,8 @@
     </section>
 
     <!-- WEATHER -->
+<section style="margin-bottom: 40px;">
+<div id="map" style="height: 400px; width: 100%; border: 1px solid #00ffcc; position: relative; z-index: 10;"></div>
     <section id="weather-panel" class="weather-panel hidden" aria-live="polite">
 
       <div class="panel-heading">
@@ -367,7 +370,8 @@
 
   </main>
 
-  <script src="script.js" defer></script>
-
+ <script src="script.js" defer></script>
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="map.js" defer></script>
 </body>
 </html>

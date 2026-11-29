@@ -432,13 +432,24 @@ function validarLocal(local) {
 }
 
 // LOAD WEATHER
-
 async function carregarClimaDeLocal(local) {
   if (!validarLocal(local)) {
     setStatus('Localização inválida. Escolha uma cidade da lista.');
     return;
   }
 
+  // === ADICIONE ESSAS LINHAS AQUI ===
+  // Avisa o mapa para voar até a nova cidade
+  document.dispatchEvent(new CustomEvent('atualizarMapa', {
+    detail: {
+      lat: local.latitude,
+      lon: local.longitude,
+      nome: local.name
+    }
+  }));
+  // ===================================
+
+  // ... resto do código continua igual
   const requestId = ++requestSequence;
 
   suggestionsList.classList.add('hidden');
