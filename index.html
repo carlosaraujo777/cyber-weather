@@ -1,107 +1,373 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBER-WEATHER // Atmosfera Global</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Cyber-Weather 3.0 — monitoramento atmosférico global com interface cyberpunk.">
+
+  <title>CYBER-WEATHER 3.0</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="theme-default">
-  <!-- TELA INICIAL / INTRO COM EFEITOS -->
-  <div id="intro-screen" class="intro-screen">
-    <div class="intro-grid"></div>
-    <div class="intro-scanline"></div>
+
+<body>
+
+  <div id="landmark-backdrop" class="landmark-backdrop" aria-hidden="true"></div>
+
+  <div class="ambient ambient-cyan" aria-hidden="true"></div>
+  <div class="ambient ambient-red" aria-hidden="true"></div>
+
+  <div id="weather-effects" class="weather-effects" aria-hidden="true"></div>
+  <div class="screen-noise" aria-hidden="true"></div>
+
+  <!-- INTRO -->
+  <section id="intro-screen" class="intro-screen" aria-label="Introdução do sistema">
+
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-scanline" aria-hidden="true"></div>
 
     <div class="intro-content">
-      <span class="intro-tag">ORBITAL TELEMETRY LINK // ONLINE</span>
-      <h1 class="intro-title">CYBER-WEATHER</h1>
-      <p id="intro-typing" class="intro-subtitle"></p>
+
+      <div class="intro-tag">
+        REDE ATMOSFÉRICA GLOBAL / 03.0
+      </div>
+
+      <div class="intro-kicker">
+        NEO ATMOSFERA
+      </div>
+
+      <h1 class="glitch-text" data-text="CYBER-WEATHER">CYBER-WEATHER</h1>
+
+      <p id="intro-typing" class="intro-subtitle" aria-live="polite"></p>
+
+      <div class="intro-meta">
+        <span class="status-dot"></span>
+        LINK DE SATÉLITE PRONTO
+        <span>•</span>
+        API OPEN-METEO
+      </div>
 
       <div class="intro-actions">
-        <button id="enter-btn" type="button" class="enter-btn">INICIALIZAR SISTEMA</button>
-        <button id="skip-btn" type="button" class="skip-btn">PULAR INTRO</button>
+
+        <button id="enter-btn" class="cyber-button primary" type="button">
+          INICIAR <span>↗</span>
+        </button>
+
       </div>
     </div>
-  </div>
 
-  <!-- HOLOGRAMA DE MONUMENTO DO PAÍS ATRÁS DO PAINEL -->
-  <div id="landmark-backdrop" class="landmark-backdrop"></div>
+    <div class="intro-corner intro-corner-tl">
+      SIS.3.0
+    </div>
 
-  <div id="weather-effects"></div>
+    <div class="intro-corner intro-corner-br">
+      ATMOSFÉRICO / ONLINE
+    </div>
 
+  </section>
+
+  <!-- MAIN -->
   <main class="hud-container">
-    <header class="hud-header">
-      <div class="logo">
-        <span class="pulse-dot"></span>
-        <h1>CYBER-WEATHER <small>v2.0</small></h1>
-        <button id="reopen-intro-btn" type="button" class="reopen-intro-btn" title="Rever introdução">INTRO</button>
-      </div>
 
-      <div class="search-wrapper">
-        <form id="search-form" class="search-box">
-          <input 
-            type="text" 
-            id="city-input" 
-            placeholder="Digite uma cidade (ex: Cuiabá, Tokyo)..." 
-            autocomplete="off"
-            required
-          />
-          <button type="submit">ESCANEAR</button>
-        </form>
-        <ul id="suggestions-list" class="suggestions-list hidden"></ul>
+    <!-- HEADER -->
+    <header class="topbar">
+
+      <a class="brand" href="#top" aria-label="Cyber Weather início">
+
+        <span class="brand-mark">
+          CW<span>_</span>
+        </span>
+
+        <span class="brand-copy">
+          <strong>CYBER-WEATHER</strong>
+          <small>NEO ATMOSFERA <b>3.0</b></small>
+        </span>
+
+      </a>
+
+      <div class="topbar-right">
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>REDE ONLINE</span>
+        </div>
+
+        <button
+          id="reopen-intro-btn"
+          class="icon-button"
+          type="button"
+          aria-label="Reabrir introdução"
+          title="Reabrir introdução"
+        >
+          ↻
+        </button>
+
       </div>
     </header>
 
-    <p id="status-msg" class="status-msg">Aguardando coordenadas do satélite...</p>
+    <!-- SEARCH -->
+    <section class="search-section" aria-label="Buscar cidade">
 
-    <section id="weather-panel" class="weather-panel hidden">
-      <div class="main-card">
-        <div class="location-info">
-          <div class="city-title-row">
-            <img id="country-flag" class="country-flag" src="" alt="Bandeira do país" />
-            <h2 id="city-name">--</h2>
-          </div>
-          <span id="country-name">--</span>
-          <p id="coords-display" class="coords-display">LAT: -- | LON: --</p>
-        </div>
-
-        <div class="temp-display">
-          <span id="temperature">--</span><span class="unit">°C</span>
-        </div>
-
-        <p id="weather-desc" class="weather-desc">--</p>
+      <div class="section-eyebrow">
+        <span>01</span>
+        ESCANEADOR DE CIDADES
       </div>
 
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <span class="metric-label">SENSAÇÃO TÉRMICA</span>
-          <strong id="feels-like">-- °C</strong>
-        </div>
+      <form id="search-form" class="search-form" autocomplete="off">
 
-        <div class="metric-card">
-          <span class="metric-label">UMIDADE DO AR</span>
-          <strong id="humidity">-- %</strong>
-        </div>
+        <label class="search-icon" for="city-input" aria-hidden="true">
+          ⌕
+        </label>
 
-        <div class="metric-card">
-          <span class="metric-label">VELOCIDADE DO VENTO</span>
-          <strong id="wind-speed">-- km/h</strong>
-        </div>
+        <input
+          id="city-input"
+          type="search"
+          placeholder="Digite uma cidade ou coordenada urbana..."
+          maxlength="90"
+          aria-label="Nome da cidade"
+          autocomplete="off"
+        >
 
-        <div class="metric-card">
-          <span class="metric-label">PERÍODO LOCAL</span>
-          <strong id="day-night">--</strong>
-        </div>
+        <button class="search-submit" type="submit">
+          <span>ESCANEAR</span>
+          <b>↗</b>
+        </button>
+
+      </form>
+
+      <!-- CIDADES FAVORITAS -->
+      <div class="favorites-wrap">
+        <span class="fav-label">FAVORITOS:</span>
+        <div id="favorites-bar" class="favorites-bar"></div>
       </div>
 
-      <div class="hourly-section">
-        <h3 class="section-title">PROJEÇÃO ATMOSFÉRICA // PRÓXIMAS 6 HORAS</h3>
-        <div id="hourly-grid" class="hourly-grid"></div>
-      </div>
+      <ul
+        id="suggestions-list"
+        class="suggestions-list hidden"
+        role="listbox"
+        aria-label="Cidades encontradas"
+      ></ul>
+
+      <p
+        id="status-msg"
+        class="status-msg hidden"
+        role="status"
+        aria-live="polite"
+      ></p>
+
     </section>
+
+    <!-- WEATHER -->
+    <section id="weather-panel" class="weather-panel hidden" aria-live="polite">
+
+      <div class="panel-heading">
+
+        <div>
+          <div class="section-eyebrow">
+            <span>02</span>
+            DADOS ATMOSFÉRICOS
+          </div>
+
+          <p class="panel-caption">
+            CONDIÇÕES ATUAIS
+            <span>/</span>
+            TELEMETRIA EM TEMPO REAL
+          </p>
+        </div>
+
+        <div class="live-chip">
+          <span class="status-dot"></span>
+          SINAL AO VIVO
+        </div>
+
+      </div>
+
+      <!-- WEATHER HERO (CARTÃO PRINCIPAL) -->
+      <article id="weather-hero" class="weather-hero">
+
+        <div class="hero-image-shade" aria-hidden="true"></div>
+
+        <div class="hero-topline">
+
+          <span class="hero-label">
+            Localização Atual
+          </span>
+
+          <span id="coords-display" class="coordinates">
+            LAT: -- | LON: --
+          </span>
+
+        </div>
+
+        <div class="hero-location">
+
+          <img
+            id="country-flag"
+            class="country-flag"
+            src=""
+            alt=""
+          >
+
+          <div class="location-copy">
+
+            <div class="city-title-row">
+              <h2 id="city-name">Cuiabá</h2>
+              <button id="fav-btn" class="fav-btn" type="button" title="Salvar nos favoritos" aria-label="Favoritar cidade">
+                ☆
+              </button>
+            </div>
+
+            <p id="country-name">
+              Mato Grosso • Brasil
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="hero-weather">
+
+          <div class="temperature-wrap">
+
+            <span id="temperature" class="temperature glitch-text" data-text="--">
+              --
+            </span>
+
+            <span class="degree">
+              °C
+            </span>
+
+          </div>
+
+          <p id="weather-desc" class="weather-desc">
+            Aguardando leitura atmosférica
+          </p>
+
+        </div>
+
+        <div class="hero-bottomline">
+
+          <span class="hero-label">
+            PERFIL ATMOSFÉRICO
+          </span>
+
+          <span class="hero-line"></span>
+
+          <span class="hero-label">
+            CW / 3.0
+          </span>
+
+        </div>
+
+      </article>
+
+      <!-- METRICS -->
+      <div class="metrics-grid">
+
+        <article class="metric-card">
+
+          <div class="metric-top">
+            <span class="metric-icon">◉</span>
+            <span class="metric-label">SENSAÇÃO</span>
+          </div>
+
+          <strong id="feels-like">-- °C</strong>
+          <small>SENSAÇÃO TÉRMICA</small>
+
+        </article>
+
+        <article class="metric-card">
+
+          <div class="metric-top">
+            <span class="metric-icon">⌁</span>
+            <span class="metric-label">UMIDADE</span>
+          </div>
+
+          <strong id="humidity">-- %</strong>
+          <small>UMIDADE RELATIVA</small>
+
+        </article>
+
+        <article class="metric-card">
+
+          <div class="metric-top">
+            <span class="metric-icon">➤</span>
+            <span class="metric-label">VENTO</span>
+          </div>
+
+          <strong id="wind-speed">-- km/h</strong>
+          <small>VELOCIDADE DO VENTO</small>
+
+        </article>
+
+        <article class="metric-card">
+
+          <div class="metric-top">
+            <span class="metric-icon">◷</span>
+            <span class="metric-label">CICLO</span>
+          </div>
+
+          <strong id="day-night">--</strong>
+          <small>MODO DIA/NOITE</small>
+
+        </article>
+
+      </div>
+
+      <!-- FORECAST -->
+      <section class="forecast-section">
+
+        <div class="forecast-heading">
+
+          <div>
+
+            <div class="section-eyebrow">
+              <span>03</span>
+              CLIMA FUTURO
+            </div>
+
+            <h3>
+              Próximas <em>6 horas</em>
+            </h3>
+
+          </div>
+
+          <span class="forecast-unit">
+            TEMP / °C
+          </span>
+
+        </div>
+
+        <div id="hourly-grid" class="hourly-grid"></div>
+
+      </section>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+
+      <span>
+        CYBER-WEATHER <b>3.0</b>
+      </span>
+
+      <span>
+        FONTE DOS DADOS: OPEN-METEO
+        <i>•</i>
+        SISTEMA VISUAL / NEO ATMOSFERA
+      </span>
+
+    </footer>
+
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
+
 </body>
 </html>
