@@ -5,9 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }).setView([-15.78, -47.93], 3);
 
     // Camada Stadia Alidade Smooth Dark (Nomes em inglês, fundo escuro, sem chave)
-    L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
-        maxZoom: 20
-    }).addTo(map);
+ L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=60552ce5-e8b3-4b67-ac21-3519917096e7', {
+    maxZoom: 20
+}).addTo(map);
 
     let currentMarker = null;
 
